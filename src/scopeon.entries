@@ -1,0 +1,18 @@
+# Las rutinas que llama el BASIC con USR
+0x8A80
+0x8B00
+0x8B03
+0x8B06
+0x8B09
+0x8B0C
+0x8B0F
+0x8B12
+0x951F   # donde vuelven las rutinas de los enemigos: 94F1 lo empuja y salta a (EA00)
+0x955B   # enemigo 0, elegido en 8FD3
+0x973D   # enemigo 1
+0x9911   # enemigo 2
+0x99DE   # enemigo 3
+0x9B0E   # enemigo 4
+0x9C4B   # enemigo 5
+0x9DB8   # enemigo 6
+0xA444   # la interrupcion: A322 la cuelga de FD9A

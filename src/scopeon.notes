@@ -1,0 +1,1383 @@
+# Notas de Scope On. L nombre, C comentario, B cabecera, D datos, F anchura
+D 0x8000 0x8010 cabecera "AB", sin INIT ni nada mas que la direccion del programa en BASIC, 0x8012
+D 0x8010 0x8012 donde_la_firma 0xBFF0: donde esta la marca "ASCII-MSX". No lo lee nadie
+D 0x8012 0x8013 cero_del_basic El cero que el BASIC exige delante del programa
+D 0x8013 0x8A6E programa El programa en BASIC: ver src/scopeon.bas
+D 0x8A6E 0x8A80 variables_de_la_ultima_vez Una variable, A, y ceros: lo que habia detras del programa al grabarlo
+D 0x8ACD 0x8AD5 sprites_del_arranque Los dos sprites del anagrama del principio
+D 0x8AD5 0x8AE5 dibujo_del_arranque Su dibujo
+D 0x8AE5 0x8AEA resto_1 Restos
+D 0x8AEA 0x8B00 resto_de_ordenes "editor,scedt,assem,d": los programas que el autor tenia a mano. No lo lee nadie
+D 0x8B35 0x8B43 texto_score "SCORE 0000000"
+D 0x8B43 0x8B4E texto_game_over "GAME  OVER"
+D 0x8B4E 0x8CCF oleadas Las treinta y cinco primeras oleadas, de once bytes: ver la web
+D 0x8CCF 0x8D69 oleadas_que_se_repiten Las catorce ultimas: al acabarlas se vuelve aqui
+D 0x8D69 0x8D73 fin_de_las_oleadas 78h, el final, y restos
+D 0x9315 0x9327 pasos_de_la_nave Lo que se mueve segun la palanca: de lado y de alto
+D 0x93EF 0x93F7 dibujo_del_tiro Los dos puntos del tiro, segun donde caiga dentro del caracter
+D 0x9554 0x955B resto_2 Codigo al que no llega nadie
+D 0x9ABE 0x9AD6 resto_3 Codigo al que no llega nadie
+D 0x9C09 0x9C1E resto_4 Codigo al que no llega nadie
+D 0x9F9B 0x9FA3 dibujo_nave_de_repuesto La navecita del marcador
+D 0xA315 0xA31A resto_5 Codigo al que no llega nadie
+D 0xA478 0xA530 tonos Los tonos de las notas, dos bytes cada uno
+D 0xA530 0xA552 musica_1 La de dos de cada tres oleadas
+D 0xA552 0xA564 musica_2 La de la otra
+D 0xA564 0xA56E musica_3 La tercera, que no pide nadie: la cuenta de las oleadas va de 0 a 2
+D 0xA56E 0xA580 musica_4 La de los meteoros
+D 0xA580 0xA5B3 musica_5 La de despegar
+D 0xA5B3 0xA5B8 velocidad_de_cada_musica Cada cuantas interrupciones toca
+D 0xA5B8 0xA5F8 picado_de_alto Lo que baja y sube al lanzarse
+D 0xA5F8 0xA9F8 picado_de_lado Dieciseis curvas de 64 pasos: lo que se mueve de lado
+D 0xA9F8 0xAB41 bajada Las curvas con que bajan, de dieciseis pasos
+D 0xAB41 0xAC10 rizo_de_lado El rizo del Bombet, de lado
+D 0xAC10 0xACDF rizo_de_alto Y de alto
+D 0xACDF 0xAF1F dibujos_de_la_nave La nave, sus llamas y la explosion: 18 sprites
+D 0xAF1F 0xAF63 estrellas Donde empiezan las 34 estrellas
+D 0xAF63 0xB000 trozo_de_codigo_fuente Un trozo del programa del autor, en ensamblador: LD A,0F4H, CALL FILVRM... No lo lee nadie
+D 0xB000 0xB400 dibujos_del_titulo Los 128 caracteres del titulo
+D 0xB400 0xB800 caracteres Las letras y las cifras
+D 0xB800 0xB900 dibujos_sprizer Ocho pasos
+D 0xB900 0xBA00 dibujos_snowper Ocho pasos
+D 0xBA00 0xBB00 dibujos_bombet Ocho pasos
+D 0xBB00 0xBC00 dibujos_lemik Ocho pasos
+D 0xBC00 0xBD00 dibujos_wonzak Ocho pasos
+D 0xBD00 0xBE00 dibujos_striker Ocho pasos
+D 0xBE00 0xBF00 dibujos_filex Cuatro pasos, en dos colores
+D 0xBF00 0xBFF0 relleno Sin uso
+D 0xBFF0 0xC000 firma "ASCII-MSX" y siete bytes mas. No la lee nadie
+B 0x8A80 ===== EL ANAGRAMA DEL PRINCIPIO =====
+L 0x8A80 anagrama USR9. Llena de tinta todos los caracteres, linea a linea, y luego los vacia. Es el mismo que el de Pairs
+L 0x8A83 de_abajo_arriba
+C 0x8A83 la linea de cada caracter
+L 0x8A86 una_linea
+L 0x8A89 en_todos_los_caracteres
+C 0x8A8B tinta o vacio
+C 0x8A96 los 256
+C 0x8AA2 negro
+C 0x8AA5 los colores del fondo y del borde
+C 0x8AB2 dibujo del arranque
+C 0x8AB5 en los dibujos de los sprites
+C 0x8ABE sprites del arranque
+C 0x8AC1 sprite 0
+B 0x8B00 ===== LAS SIETE ENTRADAS =====
+L 0x8B00 entrada_juega USR0, linea 610
+L 0x8B03 entrada_caracteres USR1, linea 110
+C 0x8B03 copia los caracteres
+L 0x8B06 entrada_prepara_demo USR2, linea 300
+L 0x8B09 entrada_demo USR3, linea 310
+L 0x8B0C entrada_calla USR4
+C 0x8B0C calla la musica
+L 0x8B0F entrada_color USR5, lineas 292 a 298
+L 0x8B12 entrada_dibujos USR6, linea 290
+L 0x8B15 juega
+C 0x8B15 los valores del principio
+C 0x8B18 no es la demostracion
+C 0x8B19 si es la demostracion: 0, no
+C 0x8B1C en los colores de los caracteres
+C 0x8B22 blanco sobre negro
+C 0x8B2D texto game over
+C 0x8B31 un letrero
+L 0x8D73 una_nave_nueva
+C 0x8D73 los enemigos: los cuatro del primer grupo
+C 0x8D76 los enemigos
+C 0x8D79 vacia todos los enemigos y tiros
+C 0x8D7C los enemigos: los cuatro del primer grupo
+L 0x8D80 otra_nave
+C 0x8D81 cuantas vueltas ha dado la musica
+C 0x8D84 cuantas bombas hay
+C 0x8D87 una vez si y otra no
+C 0x8D8A no lo lee nadie
+C 0x8D8D si te han dado
+C 0x8D90 si el boton estaba apretado
+C 0x8D93 si te estan destruyendo
+C 0x8D96 por debajo de la pantalla
+C 0x8D98 la nave: linea
+C 0x8D9B en el centro
+C 0x8D9D la nave: columna
+C 0x8DA0 las naves de repuesto
+C 0x8DA3 que voces suenan
+C 0x8DAA volumen de la voz A
+C 0x8DB1 la musica de despegar
+C 0x8DB3 empieza la musica
+B 0x8DB6 ===== CADA VUELTA =====
+L 0x8DB6 despega La nave sube desde abajo, y no se puede mover
+C 0x8DB6 frena
+C 0x8DB9 pinta la nave, y dispara
+C 0x8DBC mueve y pinta los tiros
+L 0x8DC1 pausa_1
+C 0x8DC3 frena
+C 0x8DC6 pinta la nave, y dispara
+C 0x8DC9 mueve y pinta los tiros
+C 0x8DCC mueve las estrellas
+L 0x8DD1 pausa_2
+C 0x8DD5 un punto cada ocho vueltas
+C 0x8DDA la nave: linea
+C 0x8DDE la nave: linea
+C 0x8DE1 hasta su sitio
+L 0x8DE9 aun_no_toca_subir
+L 0x8DED espera_a_la_musica Ya se puede mover, pero no sale nadie hasta que acabe la musica
+C 0x8DED frena
+C 0x8DF0 mueve la nave
+C 0x8DF3 mueve y pinta los tiros
+L 0x8DF8 pausa_3
+C 0x8DFA frena
+C 0x8DFD mueve la nave
+C 0x8E00 mueve y pinta los tiros
+C 0x8E03 mueve las estrellas
+L 0x8E08 pausa_4
+C 0x8E0A cuantas vueltas ha dado la musica
+C 0x8E10 calla la musica
+L 0x8E16 oleada
+C 0x8E16 frena
+C 0x8E19 mueve la nave
+C 0x8E1C si te han dado
+C 0x8E20 te han dado
+C 0x8E23 mueve y pinta los tiros
+C 0x8E26 mueve los enemigos
+C 0x8E29 frena
+C 0x8E2C mueve la nave
+C 0x8E2F si te han dado
+C 0x8E36 mueve y pinta los tiros
+C 0x8E39 mueve las estrellas
+C 0x8E3C la cuenta de la oleada
+C 0x8E40 cada cuatro vueltas
+C 0x8E42 la cuenta de la oleada
+C 0x8E48 lo que le queda a la oleada
+C 0x8E4C lo que le queda a la oleada
+C 0x8E4F aun dura
+C 0x8E52 se acabo: que no salgan mas
+C 0x8E54 si ya no salen mas del primero
+C 0x8E57 si ya no salen mas del segundo
+L 0x8E5A espera_a_que_se_vayan
+C 0x8E5A frena
+C 0x8E5D mueve la nave
+C 0x8E60 si te han dado
+C 0x8E67 mueve y pinta los tiros
+C 0x8E6A mueve los enemigos
+C 0x8E6D frena
+C 0x8E70 mueve la nave
+C 0x8E73 si te han dado
+C 0x8E7A mueve y pinta los tiros
+C 0x8E7D mueve las estrellas
+C 0x8E80 los enemigos: los cuatro del primer grupo
+C 0x8E83 los enemigos: los cuatro del primer grupo
+C 0x8E85 los catorce tienen que haberse ido
+C 0x8EB2 los seis meteoros
+C 0x8EB5 los seis meteoros
+C 0x8ED8 por que oleada va
+C 0x8EDB once bytes por oleada
+C 0x8EDF por que oleada va
+C 0x8EE2 que musica toca
+C 0x8EE6 que musica toca
+C 0x8EE9 0, 1 y 2: suenan la primera, la primera y la segunda
+C 0x8EEE que musica toca
+L 0x8EF1 empieza_oleada
+C 0x8EF1 calla los ruidos
+C 0x8EF4 calla la musica
+C 0x8EF7 por que oleada va
+C 0x8EFB y el segundo
+C 0x8EFE ¿es de meteoros?
+C 0x8F02 tienen su musica
+C 0x8F04 empieza la musica
+C 0x8F09 la cuenta de la oleada
+L 0x8F0C un_respiro
+C 0x8F0C frena
+C 0x8F0F mueve la nave
+C 0x8F12 si te han dado
+C 0x8F19 mueve y pinta los tiros
+C 0x8F1C mueve los enemigos
+C 0x8F1F frena
+C 0x8F22 mueve la nave
+C 0x8F25 si te han dado
+C 0x8F2C mueve y pinta los tiros
+C 0x8F2F mueve las estrellas
+C 0x8F32 la cuenta de la oleada
+C 0x8F36 la cuenta de la oleada
+L 0x8F3B lee_la_oleada
+C 0x8F3C por que oleada va
+C 0x8F40 lo que vale cada uno del primer grupo
+C 0x8F43 lo que vale cada uno del segundo
+C 0x8F46 si te estan destruyendo
+C 0x8F49 sprite 0
+C 0x8F4C linea 192: fuera de la pantalla
+C 0x8F4E quita todos los sprites
+C 0x8F54 lo poco que disparan
+C 0x8F57 lo poco que disparan: cuanto mas bajo, mas
+C 0x8F5A la oleada: si el primer grupo no sale
+C 0x8F5D no hay mas
+C 0x8F62 si ya no salen mas del primero
+C 0x8F65 si el segundo no sale
+C 0x8F68 si ya no salen mas del segundo
+C 0x8F6B cuantos del primero
+C 0x8F6E cuantos enemigos del primer grupo
+C 0x8F71 cuantos del segundo
+C 0x8F74 cuantos del segundo
+C 0x8F77 lo que vale cada uno del primero
+C 0x8F7A lo que vale cada uno del primer grupo
+C 0x8F7D y del segundo
+C 0x8F80 lo que vale cada uno del segundo
+C 0x8F83 de que clase es el primero
+C 0x8F86 los dibujos y la rutina de esa clase
+C 0x8F89 la rutina del primer grupo
+C 0x8F8D en los dibujos de los sprites
+C 0x8F90 los ocho dibujos de su clase
+C 0x8F96 y el segundo
+C 0x8F99 los dibujos y la rutina de esa clase
+C 0x8F9C la del segundo
+C 0x8FA0 en los dibujos de los sprites
+C 0x8FA9 lo que dura
+C 0x8FAC lo que le queda a la oleada
+C 0x8FB0 lo que falta para que salga otro del primero
+C 0x8FB3 lo que falta para que salga otro del segundo
+C 0x8FB6 si te han dado
+C 0x8FB9 si el boton estaba apretado
+C 0x8FBC lo que se hacen invisibles
+C 0x8FBF lo que se hacen invisibles
+C 0x8FC2 y el segundo
+C 0x8FCA que musica toca
+C 0x8FCD empieza la musica
+L 0x8FD3 clase_de_enemigo Devuelve en HL su rutina, y en DE sus dibujos
+C 0x8FD5 0
+C 0x8FD7 1
+C 0x8FDB 2
+C 0x8FDD 3
+C 0x8FE1 4
+C 0x8FE3 5
+C 0x8FE5 6
+L 0x8FE8 es_sprizer
+C 0x8FEB dibujos sprizer
+L 0x8FEF es_snowper
+C 0x8FF2 dibujos snowper
+L 0x8FF6 es_bombet
+C 0x8FF9 dibujos bombet
+L 0x8FFD es_lemik
+C 0x9000 dibujos lemik
+L 0x9004 es_wonzak
+C 0x9007 dibujos wonzak
+L 0x900B es_striker
+C 0x900E dibujos striker
+L 0x9012 es_filex
+C 0x9015 dibujos filex
+L 0x9019 vuelve_a_la_treinta_y_seis
+C 0x9019 oleadas que se repiten
+C 0x901C por que oleada va
+L 0x9022 te_han_dado
+C 0x9022 que no salga nadie mas
+C 0x9024 si ya no salen mas del primero
+C 0x9027 si ya no salen mas del segundo
+C 0x902A si te estan destruyendo
+C 0x902D calla la musica
+C 0x9030 cuarenta y ocho pasos
+L 0x9032 un_paso_del_desastre
+C 0x9033 frena
+C 0x9036 mueve la nave
+C 0x9039 mueve y pinta los tiros
+C 0x903C mueve los enemigos
+C 0x903F frena
+C 0x9042 mueve la nave
+C 0x9045 mueve las estrellas
+C 0x904A el ruido va cambiando
+C 0x904F periodo del ruido
+C 0x9056 que voces suenan, y cual lleva ruido
+C 0x905B volumen de la voz C
+C 0x9063 que ruido suena: 1, disparo; 2, explosion
+C 0x9066 tono de la voz C, parte fina
+C 0x906C tono de la voz B, parte fina
+C 0x9080 tono de la voz B, parte gruesa
+C 0x908B volumen de la voz B
+C 0x9094 volumen de la voz C
+C 0x909B volumen de la voz B
+C 0x90A2 sprite 0
+C 0x90A5 linea 192: fuera de la pantalla
+C 0x90AC linea 192: fuera de la pantalla
+L 0x90B1 espera_a_que_no_quede_nadie
+C 0x90B1 mueve y pinta los tiros
+C 0x90B4 mueve los enemigos
+C 0x90B7 frena
+C 0x90BA mueve y pinta los tiros
+C 0x90BD mueve las estrellas
+C 0x90C0 los enemigos: los cuatro del primer grupo
+C 0x90C3 los enemigos: los cuatro del primer grupo
+C 0x90F2 los seis meteoros
+C 0x90F5 los seis meteoros
+C 0x9118 las ocho bombas
+C 0x911B las ocho bombas
+L 0x914C un_respiro_mas
+C 0x914D frena
+C 0x9150 mueve y pinta los tiros
+C 0x9153 mueve los enemigos
+C 0x9156 mueve y pinta los tiros
+C 0x9159 mueve las estrellas
+C 0x9160 que voces suenan, y cual lleva ruido
+C 0x9167 las naves de repuesto
+C 0x916B era la ultima: al BASIC
+C 0x916D las naves de repuesto
+L 0x9173 valores_del_principio
+C 0x9173 a cero
+C 0x9176 coloca las estrellas
+C 0x917A una vez si y otra no, para las estrellas
+C 0x917D dibujos de la nave
+C 0x9180 en los dibujos de los sprites
+C 0x9183 veintinueve sprites: los ultimos son basura
+C 0x918C texto score
+C 0x9190 un letrero
+C 0x9193 cuatro naves de repuesto
+C 0x9195 las naves de repuesto
+C 0x919B los puntos, de cien en cien
+C 0x919E oleadas
+C 0x91A1 por que oleada va
+C 0x91A5 no lo lee nadie
+L 0x91A9 prepara_demo
+C 0x91A9 los valores del principio
+C 0x91AC en los colores de los caracteres
+C 0x91B2 blanco sobre azul
+C 0x91B7 los enemigos: los cuatro del primer grupo
+C 0x91BA los enemigos
+C 0x91C0 los enemigos: los cuatro del primer grupo
+C 0x91C6 la nave: linea
+C 0x91CB la nave: columna
+C 0x91D0 lo poco que disparan: cuanto mas bajo, mas
+C 0x91D4 si ya no salen mas del primero
+C 0x91D7 si ya no salen mas del segundo
+C 0x91DC cuantos enemigos del primer grupo
+C 0x91E0 los dibujos y la rutina de esa clase
+C 0x91E3 la rutina del primer grupo
+C 0x91E7 en los dibujos de los sprites
+C 0x91F2 los dibujos y la rutina de esa clase
+C 0x91F5 la del segundo
+C 0x91F9 en los dibujos de los sprites
+C 0x9203 empieza la musica
+L 0x9207 una_vuelta_de_demo
+C 0x9207 si te han dado
+C 0x920A pinta la nave, y dispara
+C 0x920D mueve y pinta los tiros
+C 0x9210 mueve los enemigos
+C 0x9213 frena
+C 0x9216 frena
+C 0x9219 si te han dado
+C 0x921C pinta la nave, y dispara
+C 0x921F mueve y pinta los tiros
+C 0x9222 mueve los enemigos
+C 0x9225 mueve las estrellas
+B 0x9229 ===== LA NAVE =====
+L 0x9229 mueve_nave
+C 0x9229 si te estan destruyendo
+C 0x922D se esta deshaciendo
+C 0x9236 el joystick, si no se tocan los cursores
+L 0x923A segun_la_palanca
+C 0x923A dos bytes por direccion
+C 0x923B pasos de la nave
+C 0x9242 la nave: columna
+C 0x9247 los bordes
+L 0x9250 mueve_de_alto
+C 0x9250 la nave: linea
+C 0x9255 solo por la parte de abajo
+C 0x925D la nave: linea
+L 0x9260 pinta_nave
+C 0x9260 la nave: columna
+C 0x9263 sprite 0
+C 0x9266 la nave: linea
+C 0x9272 el casco
+C 0x927E la nave: linea
+C 0x928A las alas
+C 0x9296 la nave: linea
+C 0x9299 y debajo, la llama
+C 0x929F la nave: columna
+C 0x92A6 el registro R cambia con cada instruccion
+C 0x92A8 un dibujo al azar de cuatro
+C 0x92B7 mira si te dan
+C 0x92BA si es la demostracion: 0, no
+C 0x92BE en la demostracion no se dispara
+C 0x92BF la cuenta del disparo seguido
+C 0x92C5 la cuenta del disparo seguido
+C 0x92D6 si el boton estaba apretado
+L 0x92DA boton
+C 0x92DA si el boton estaba apretado
+C 0x92DE lo sigue apretando
+L 0x92E1 dispara
+C 0x92E1 los dos tiros tuyos
+C 0x92E5 solo caben dos tiros
+L 0x92E7 busca_tiro
+C 0x92E7 el tiro: si esta
+L 0x92F2 sale_el_tiro
+C 0x92F2 el tiro: si esta
+C 0x92F6 la nave: columna
+C 0x92FB su columna
+C 0x92FE la nave: linea
+C 0x9301 de ocho en ocho lineas
+C 0x9303 su linea
+C 0x9306 si el boton estaba apretado
+C 0x9309 el ruido del disparo
+L 0x930D disparo_seguido
+C 0x930D la cuenta del disparo seguido
+C 0x9311 uno de cada dieciseis
+L 0x9327 nave_deshecha Dos sprites que tiemblan, de cualquier color
+C 0x9327 sprite 0
+C 0x932A la nave: linea
+C 0x9331 la nave: columna
+C 0x9344 el registro R cambia con cada instruccion
+C 0x934C la nave: linea
+C 0x9353 la nave: columna
+C 0x9360 el registro R cambia con cada instruccion
+C 0x9368 linea 192: fuera de la pantalla
+B 0x936E ===== LOS TIROS Y LAS BOMBAS =====
+L 0x936E borra_tiros
+C 0x936E los dos tiros tuyos
+C 0x9372 los dos tuyos y las ocho bombas
+L 0x9374 borra_uno
+C 0x9374 el tiro: si esta
+L 0x937B el_siguiente_tiro
+L 0x9382 borra_su_caracter
+C 0x9384 donde se pinto, parte baja
+C 0x9387 donde se pinto, parte alta
+L 0x938A borra_una_linea
+L 0x9394 pinta_tiros
+C 0x9394 los dos tiros tuyos
+L 0x939A pinta_uno
+C 0x939B el tiro: si esta
+C 0x93A2 para tardar lo mismo que si lo hubiera
+L 0x93A4 frena_un_poco
+L 0x93A7 pinta_el_siguiente
+L 0x93AE donde_cae
+C 0x93AE su columna
+C 0x93B1 el punto dentro del caracter
+C 0x93B6 dibujo del tiro
+C 0x93BB su columna
+C 0x93C1 su linea
+C 0x93C8 su linea
+C 0x93CB entre ocho, la fila
+C 0x93D1 donde se pinto, parte baja
+C 0x93D4 donde se pinto, parte alta
+C 0x93DA las bombas, cuatro lineas
+C 0x93E0 los tuyos, seis
+L 0x93E2 pinta_una_linea
+C 0x93E5 sin borrar las estrellas
+L 0x93F7 mueve_y_pinta_tiros
+C 0x93F7 sigue el ruido
+C 0x93FA borra los tiros
+C 0x93FD mueve las bombas
+L 0x9403 mueve_bombas Una vuelta si y otra no
+C 0x9403 una vez si y otra no
+C 0x9409 una vez si y otra no
+C 0x940D las ocho bombas
+L 0x9413 una_bomba
+C 0x9413 el tiro: si esta
+L 0x941A otra_bomba
+L 0x941F baja_la_bomba
+C 0x941F su linea
+C 0x9422 cuatro puntos cada vez
+C 0x9426 su linea
+C 0x942B su columna
+C 0x942E hacia que lado va
+C 0x9435 su columna
+L 0x943B bomba_fuera
+C 0x943B cuantas bombas hay
+C 0x943E cuantas bombas hay
+C 0x943F el tiro: si esta
+L 0x9446 mueve_los_tuyos
+C 0x9448 los dos tiros tuyos
+L 0x944C uno_tuyo
+C 0x944C el tiro: si esta
+L 0x9453 el_otro_tuyo
+L 0x945A sube_el_tiro
+C 0x945A su linea
+C 0x945F su linea
+C 0x9466 los enemigos: los cuatro del primer grupo
+L 0x946C mira_un_enemigo
+C 0x946C el enemigo: 0, no esta; 1, estalla; FFh, vuela
+C 0x946F 0 no hay, 1 a 3 ya estalla
+L 0x9473 mira_otro_enemigo
+L 0x947C tiro_fuera
+C 0x947C el tiro: si esta
+L 0x9483 le_ha_dado Un cuadro de dieciseis por dieciseis
+C 0x9483 su linea
+C 0x9486 su linea
+C 0x9491 su linea
+C 0x9497 su columna
+C 0x949A su columna
+C 0x94A5 su columna
+C 0x94AC los cuatro primeros son de un grupo
+C 0x94B0 lo que vale cada uno del primer grupo
+L 0x94B4 suma_puntos
+C 0x94B4 los puntos, de cien en cien
+C 0x94B8 los puntos, de cien en cien
+C 0x94BB empieza a estallar
+C 0x94BF trece pasos
+C 0x94C3 el tiro: si esta
+C 0x94C9 los puntos en la pantalla
+C 0x94CE el ruido de la explosion
+L 0x94D4 del_segundo_grupo
+C 0x94D4 lo que vale cada uno del segundo
+B 0x94DB ===== LOS ENEMIGOS =====
+L 0x94DB mueve_enemigos
+C 0x94DC si alguno esta estallando
+C 0x94DF los dos grupos
+C 0x94E2 si alguno esta estallando
+C 0x94E6 aun suena alguna explosion
+C 0x94E7 que ruido suena: 1, disparo; 2, explosion
+C 0x94ED calla los ruidos
+L 0x94F1 primer_grupo Empuja 951F y salta a la rutina de su clase
+C 0x94F1 la rutina del primer grupo
+C 0x94F4 los enemigos: los cuatro del primer grupo
+C 0x94F9 desde que dibujo van los de este grupo
+C 0x94FC sprites 3 a 6
+C 0x94FE desde que sprite
+C 0x9504 lo que falta para que salga otro del primero
+C 0x950B lo que falta para que salga otro del primero
+L 0x950E salta_a_su_rutina
+C 0x950F lo que falta para que salga otro de este grupo
+C 0x9512 cuantos enemigos del primer grupo
+C 0x9515 cuantos de este
+C 0x9518 si ya no salen mas del primero
+C 0x951B si ya no salen mas de este
+L 0x951F segundo_grupo
+C 0x951F la del segundo
+C 0x9522 lo que falta para que salga otro de este grupo
+C 0x9525 lo que falta para que salga otro del primero
+C 0x9528 lo que falta para que salga otro del segundo
+C 0x952F lo que falta para que salga otro del segundo
+L 0x9532 salta_a_la_otra_rutina
+C 0x9532 lo que falta para que salga otro de este grupo
+C 0x9537 desde que dibujo van los de este grupo
+C 0x953A sprites 7 a 10
+C 0x953C desde que sprite
+C 0x953F los cuatro del segundo grupo
+C 0x9543 resto 2
+C 0x9546 cuantos del segundo
+C 0x9549 cuantos de este
+C 0x954C si ya no salen mas del segundo
+C 0x954F si ya no salen mas de este
+L 0x955B sprizer Baja haciendo curvas y, al ponerse en tu columna, suelta dos bombas y se lanza
+C 0x955B cuantos de este
+L 0x955F un_sprizer
+C 0x955F el enemigo: 0, no esta; 1, estalla; FFh, vuela
+C 0x9569 un paso de la explosion
+L 0x956C otro_sprizer
+L 0x9571 sale_un_sprizer
+C 0x9571 si ya no salen mas de este
+C 0x9577 lo que falta para que salga otro de este grupo
+C 0x957D el registro R cambia con cada instruccion
+C 0x9580 el numero al azar
+C 0x9584 el numero al azar
+C 0x9587 una de cada ocho veces
+C 0x958B y hasta dentro de veinte vueltas, no sale otro
+C 0x958D lo que falta para que salga otro de este grupo
+C 0x9590 su linea
+C 0x9594 el enemigo: 0, no esta; 1, estalla; FFh, vuela
+C 0x9598 por que paso
+C 0x959C en que fase va
+C 0x95A0 su dibujo
+C 0x95A4 el numero al azar
+L 0x95A7 columna_al_azar
+C 0x95A7 el registro R cambia con cada instruccion
+C 0x95A9 el numero al azar
+C 0x95AA el numero al azar
+C 0x95AB ¿se sale por un lado?
+C 0x95AF su columna
+C 0x95B3 la nave: columna
+C 0x95B9 el registro R cambia con cada instruccion
+C 0x95BD una de las curvas
+C 0x95BF hacia la izquierda
+C 0x95C1 hacia donde va, o lo que le queda de explosion
+L 0x95C7 hacia_la_derecha
+C 0x95C7 el registro R cambia con cada instruccion
+C 0x95CD hacia donde va, o lo que le queda de explosion
+L 0x95D3 vuela_un_sprizer
+C 0x95D3 en que fase va
+C 0x95D7 ya se ha lanzado
+C 0x95DA su linea
+C 0x95DF su linea
+C 0x95E2 ¿se sale por un lado?
+C 0x95E6 ¿por abajo?
+C 0x95EB si llega a media altura, se lanza igual
+C 0x95EF en que fase va
+C 0x95F3 por que paso
+C 0x95F9 suelta una bomba hacia ese lado
+C 0x95FE suelta una bomba hacia ese lado
+L 0x9601 su_curva
+C 0x9601 hacia donde va, o lo que le queda de explosion
+C 0x9608 por dieciseis
+C 0x960D por que paso
+C 0x9613 por que paso
+C 0x961A bajada
+C 0x961F su columna
+C 0x9622 su columna
+C 0x9625 ¿se sale por un lado?
+C 0x962B la nave: columna
+C 0x962E ¿ha llegado a tu columna?
+C 0x9633 suelta una bomba hacia ese lado
+C 0x9638 suelta una bomba hacia ese lado
+C 0x963B en que fase va
+C 0x963F por que paso
+L 0x9646 su_curva_del_otro_lado
+C 0x964D por que paso
+C 0x9653 por que paso
+C 0x965A bajada
+C 0x965E su columna
+C 0x9662 su columna
+C 0x9665 ¿se sale por un lado?
+C 0x966A la nave: columna
+C 0x9673 suelta una bomba hacia ese lado
+C 0x9678 suelta una bomba hacia ese lado
+C 0x967B en que fase va
+C 0x967F por que paso
+L 0x9683 pinta_sprizer
+C 0x9683 desde que sprite
+C 0x9687 cuatro bytes por sprite
+C 0x968A la tabla de los sprites
+C 0x968C su linea
+C 0x9693 su columna
+C 0x9699 desde que dibujo van los de este grupo
+C 0x96A1 rojo claro
+C 0x96A6 suelta una bomba, si le toca
+L 0x96AC sprizer_fuera
+C 0x96AC el enemigo: 0, no esta; 1, estalla; FFh, vuela
+C 0x96B0 desde que sprite
+C 0x96B7 la tabla de los sprites
+C 0x96B9 linea 192: fuera de la pantalla
+L 0x96C1 sprizer_en_picado
+C 0x96C1 por que paso
+C 0x96C5 por que paso
+C 0x96CC picado de alto
+C 0x96D0 su linea
+C 0x96D4 su linea
+C 0x96D7 ¿se sale por un lado?
+C 0x96DB ¿por abajo?
+L 0x96DF tuerce_en_picado
+C 0x96DF hacia donde va, o lo que le queda de explosion
+C 0x96E4 por sesenta y cuatro
+C 0x96ED picado de lado
+C 0x96F5 hacia donde va, o lo que le queda de explosion
+C 0x96FC su columna
+C 0x9700 su columna
+L 0x9703 pinta_en_picado
+C 0x9703 ¿se sale por un lado?
+C 0x9707 desde que sprite
+C 0x970E la tabla de los sprites
+C 0x9710 su linea
+C 0x9717 su columna
+C 0x971E su dibujo
+C 0x9722 su dibujo
+C 0x9726 desde que dibujo van los de este grupo
+C 0x972D suelta una bomba, si le toca
+L 0x9733 picado_al_otro_lado
+C 0x9733 su columna
+C 0x9737 su columna
+L 0x973D snowper Como el Sprizer, pero mas deprisa
+C 0x973D cuantos de este
+L 0x9741 un_snowper
+C 0x9741 el enemigo: 0, no esta; 1, estalla; FFh, vuela
+C 0x974B un paso de la explosion
+L 0x974E otro_snowper
+L 0x9753 sale_un_snowper
+C 0x9753 si ya no salen mas de este
+C 0x9759 lo que falta para que salga otro de este grupo
+C 0x975F el registro R cambia con cada instruccion
+C 0x9762 el numero al azar
+C 0x9766 el numero al azar
+C 0x9769 una de cada dieciseis
+C 0x976F lo que falta para que salga otro de este grupo
+C 0x9772 su linea
+C 0x9776 el enemigo: 0, no esta; 1, estalla; FFh, vuela
+C 0x977A por que paso
+C 0x977E en que fase va
+C 0x9782 su dibujo
+C 0x9786 el numero al azar
+L 0x9789 columna_al_azar_2
+C 0x9789 el registro R cambia con cada instruccion
+C 0x978B el numero al azar
+C 0x978C el numero al azar
+C 0x978D ¿se sale por un lado?
+C 0x9791 su columna
+C 0x9795 la nave: columna
+C 0x979B el registro R cambia con cada instruccion
+C 0x97A3 hacia donde va, o lo que le queda de explosion
+L 0x97A9 hacia_la_derecha_2
+C 0x97A9 el registro R cambia con cada instruccion
+C 0x97B0 hacia donde va, o lo que le queda de explosion
+L 0x97B6 vuela_un_snowper
+C 0x97B6 en que fase va
+C 0x97BD su linea
+C 0x97C2 su linea
+C 0x97C5 ¿se sale por un lado?
+C 0x97C9 ¿por abajo?
+L 0x97CE su_curva_2
+C 0x97CE hacia donde va, o lo que le queda de explosion
+C 0x97DA por que paso
+C 0x97E0 por que paso
+C 0x97E7 bajada
+C 0x97EC su columna
+C 0x97EF su columna
+C 0x97F2 ¿se sale por un lado?
+C 0x97F8 la nave: columna
+C 0x9800 suelta una bomba hacia ese lado
+C 0x9805 suelta una bomba hacia ese lado
+C 0x9808 en que fase va
+C 0x980C por que paso
+L 0x9813 su_curva_del_otro_lado_2
+C 0x981A por que paso
+C 0x9820 por que paso
+C 0x9827 bajada
+C 0x982B su columna
+C 0x982F su columna
+C 0x9832 ¿se sale por un lado?
+C 0x9838 la nave: columna
+C 0x9841 suelta una bomba hacia ese lado
+C 0x9846 suelta una bomba hacia ese lado
+C 0x9849 en que fase va
+C 0x984D por que paso
+L 0x9851 pinta_snowper
+C 0x9851 desde que sprite
+C 0x9858 la tabla de los sprites
+C 0x985A su linea
+C 0x9861 su columna
+C 0x9867 su dibujo
+C 0x986D su dibujo
+C 0x9871 desde que dibujo van los de este grupo
+C 0x987A azul claro
+C 0x987F suelta una bomba, si le toca
+L 0x9885 snowper_fuera
+C 0x9885 el enemigo: 0, no esta; 1, estalla; FFh, vuela
+C 0x9889 desde que sprite
+C 0x9890 la tabla de los sprites
+C 0x9892 linea 192: fuera de la pantalla
+L 0x989A snowper_en_picado
+C 0x989A por que paso
+C 0x989E por que paso
+C 0x98A2 su linea
+C 0x98A7 su linea
+C 0x98AA ¿se sale por un lado?
+C 0x98AE ¿por abajo?
+L 0x98B2 picado_de_lado_2
+C 0x98B2 hacia donde va, o lo que le queda de explosion
+C 0x98C0 picado de lado
+C 0x98C8 hacia donde va, o lo que le queda de explosion
+C 0x98CF su columna
+C 0x98D3 su columna
+L 0x98D6 pinta_en_picado_2
+C 0x98D6 ¿se sale por un lado?
+C 0x98DA desde que sprite
+C 0x98E1 la tabla de los sprites
+C 0x98E3 su linea
+C 0x98EA su columna
+C 0x98F1 su dibujo
+C 0x98F7 su dibujo
+C 0x98FB desde que dibujo van los de este grupo
+L 0x9907 picado_al_otro_lado_2
+C 0x9907 su columna
+C 0x990B su columna
+L 0x9911 bombet De uno en uno: entra por un lado, sube, da un rizo y se va
+C 0x9911 el enemigo: 0, no esta; 1, estalla; FFh, vuela
+C 0x991D un paso de la explosion
+L 0x9921 sale_un_bombet
+C 0x9921 si ya no salen mas de este
+C 0x9926 el registro R cambia con cada instruccion
+C 0x9929 el numero al azar
+C 0x992C el numero al azar
+C 0x992E el numero al azar
+C 0x9932 por abajo
+C 0x9936 el enemigo: 0, no esta; 1, estalla; FFh, vuela
+C 0x993A en que fase va
+C 0x993E por que paso
+C 0x9942 la nave: columna
+C 0x9945 siempre por el lado que este lejos de ti
+C 0x994D el registro R cambia con cada instruccion
+L 0x9953 por_la_izquierda
+C 0x9953 su columna
+C 0x9957 hacia donde va, o lo que le queda de explosion
+L 0x995C por_la_derecha
+C 0x995C su columna
+C 0x9960 hacia donde va, o lo que le queda de explosion
+L 0x9965 vuela_un_bombet
+C 0x9965 en que fase va
+C 0x9969 en que fase va
+C 0x996F rizo de alto
+C 0x9973 su linea
+C 0x9977 su linea
+C 0x997A rizo de lado
+C 0x997E hacia donde va, o lo que le queda de explosion
+C 0x9984 su columna
+C 0x9988 su columna
+L 0x998B pinta_bombet
+C 0x998B ¿se sale por un lado?
+C 0x998F suelta una bomba, si le toca
+C 0x9992 desde que sprite
+C 0x9999 la tabla de los sprites
+C 0x999B su linea
+C 0x99A2 su columna
+C 0x99A9 por que paso
+C 0x99AF por que paso
+C 0x99B3 desde que dibujo van los de este grupo
+C 0x99BA amarillo
+L 0x99C1 al_reves
+C 0x99C1 su columna
+C 0x99C5 su columna
+L 0x99CB bombet_fuera
+C 0x99CB el enemigo: 0, no esta; 1, estalla; FFh, vuela
+C 0x99CF desde que sprite
+C 0x99D6 la tabla de los sprites
+C 0x99D8 linea 192: fuera de la pantalla
+L 0x99DE lemik Baja en zigzag, y al llegar abajo vuelve a subir
+C 0x99DE cuantos de este
+L 0x99E2 un_lemik
+C 0x99E2 el enemigo: 0, no esta; 1, estalla; FFh, vuela
+C 0x99EC un paso de la explosion
+L 0x99EF otro_lemik
+L 0x99F4 sale_un_lemik
+C 0x99F4 si ya no salen mas de este
+C 0x99FA lo que falta para que salga otro de este grupo
+C 0x9A00 el registro R cambia con cada instruccion
+C 0x9A03 el numero al azar
+C 0x9A07 el numero al azar
+C 0x9A10 lo que falta para que salga otro de este grupo
+C 0x9A13 su linea
+C 0x9A17 el enemigo: 0, no esta; 1, estalla; FFh, vuela
+C 0x9A1B en que fase va
+C 0x9A1F su dibujo
+C 0x9A23 el numero al azar
+L 0x9A26 columna_al_azar_3
+C 0x9A26 el registro R cambia con cada instruccion
+C 0x9A28 el numero al azar
+C 0x9A29 el numero al azar
+C 0x9A2A ¿se sale por un lado?
+C 0x9A2E su columna
+C 0x9A31 el registro R cambia con cada instruccion
+C 0x9A38 hacia donde va, o lo que le queda de explosion
+L 0x9A3C cuanto_hasta_girar
+C 0x9A3C el registro R cambia con cada instruccion
+C 0x9A44 por que paso
+L 0x9A4A hacia_la_izquierda
+C 0x9A4A hacia donde va, o lo que le queda de explosion
+L 0x9A51 vuela_un_lemik
+C 0x9A51 en que fase va
+C 0x9A58 su linea
+C 0x9A5D su linea
+C 0x9A60 ¿se sale por un lado?
+L 0x9A69 lemik_de_lado
+C 0x9A69 por que paso
+C 0x9A6E hacia donde va, o lo que le queda de explosion
+C 0x9A74 su columna
+C 0x9A79 ¿se sale por un lado?
+C 0x9A7D su columna
+L 0x9A83 lemik_a_la_izquierda
+C 0x9A83 su columna
+C 0x9A8A su columna
+L 0x9A8D pinta_lemik
+C 0x9A8D desde que sprite
+C 0x9A94 la tabla de los sprites
+C 0x9A96 su linea
+C 0x9A9D su columna
+C 0x9AA3 su dibujo
+C 0x9AA9 su dibujo
+C 0x9AAD desde que dibujo van los de este grupo
+L 0x9AD6 lemik_gira
+C 0x9AD6 el numero al azar
+C 0x9AD9 el registro R cambia con cada instruccion
+C 0x9ADB el numero al azar
+C 0x9ADC el numero al azar
+C 0x9AE1 por que paso
+C 0x9AE4 hacia donde va, o lo que le queda de explosion
+C 0x9AE8 hacia donde va, o lo que le queda de explosion
+L 0x9AEE lemik_abajo
+C 0x9AEE en que fase va
+L 0x9AF5 lemik_sube
+C 0x9AF5 su linea
+C 0x9AFA su linea
+C 0x9B02 ¿por abajo?
+C 0x9B07 el enemigo: 0, no esta; 1, estalla; FFh, vuela
+L 0x9B0E wonzak Zigzag, y desde la decima oleada se hace invisible a ratos
+C 0x9B0E cuantos de este
+L 0x9B12 un_wonzak
+C 0x9B12 el enemigo: 0, no esta; 1, estalla; FFh, vuela
+C 0x9B1C un paso de la explosion
+L 0x9B1F otro_wonzak
+L 0x9B24 sale_un_wonzak
+C 0x9B24 si ya no salen mas de este
+C 0x9B2A lo que falta para que salga otro de este grupo
+C 0x9B30 el registro R cambia con cada instruccion
+C 0x9B33 el numero al azar
+C 0x9B37 el numero al azar
+C 0x9B41 lo que falta para que salga otro de este grupo
+C 0x9B44 en que fase va
+C 0x9B48 el enemigo: 0, no esta; 1, estalla; FFh, vuela
+C 0x9B4C su dibujo
+C 0x9B50 su dibujo
+C 0x9B54 el numero al azar
+L 0x9B57 columna_al_azar_4
+C 0x9B57 el registro R cambia con cada instruccion
+C 0x9B59 el numero al azar
+C 0x9B5A el numero al azar
+C 0x9B5B ¿se sale por un lado?
+C 0x9B5F su columna
+C 0x9B62 el registro R cambia con cada instruccion
+C 0x9B69 hacia donde va, o lo que le queda de explosion
+L 0x9B6D cuanto_hasta_girar_2
+C 0x9B6D el registro R cambia con cada instruccion
+C 0x9B75 por que paso
+L 0x9B7B hacia_la_izquierda_2
+C 0x9B7B hacia donde va, o lo que le queda de explosion
+L 0x9B82 vuela_un_wonzak
+C 0x9B82 en que fase va
+C 0x9B85 de punto en punto
+C 0x9B86 en que fase va
+C 0x9B89 ¿se sale por un lado?
+C 0x9B8D ¿por abajo?
+L 0x9B92 wonzak_de_lado
+C 0x9B92 por que paso
+C 0x9B98 hacia donde va, o lo que le queda de explosion
+C 0x9B9E su columna
+C 0x9BA3 ¿se sale por un lado?
+C 0x9BA7 su columna
+L 0x9BAD wonzak_a_la_izquierda
+C 0x9BAD su columna
+C 0x9BB4 su columna
+L 0x9BB7 se_ve_o_no
+C 0x9BB7 lo que se hacen invisibles
+C 0x9BBB su dibujo
+C 0x9BBF de cada dieciseis vueltas, unas cuantas
+C 0x9BC1 su dibujo
+C 0x9BC7 en que fase va
+C 0x9BCA su linea
+L 0x9BCE pinta_wonzak
+C 0x9BCE desde que sprite
+C 0x9BD5 la tabla de los sprites
+C 0x9BDC su columna
+C 0x9BE2 su dibujo
+C 0x9BE8 su dibujo
+C 0x9BEC desde que dibujo van los de este grupo
+C 0x9BFA suelta una bomba, si le toca
+L 0x9C00 invisible La linea 192 no se ve, y los tiros tampoco le dan
+C 0x9C02 su linea
+L 0x9C1E wonzak_gira
+C 0x9C1E el numero al azar
+C 0x9C21 el registro R cambia con cada instruccion
+C 0x9C23 el numero al azar
+C 0x9C24 el numero al azar
+C 0x9C29 por que paso
+C 0x9C2C hacia donde va, o lo que le queda de explosion
+C 0x9C30 hacia donde va, o lo que le queda de explosion
+L 0x9C36 wonzak_fuera
+C 0x9C36 el enemigo: 0, no esta; 1, estalla; FFh, vuela
+C 0x9C3A desde que sprite
+C 0x9C41 la tabla de los sprites
+C 0x9C43 linea 192: fuera de la pantalla
+L 0x9C4B striker De tres en tres, uno detras de otro; a media altura tuercen hacia ti
+L 0x9C4D un_striker
+C 0x9C4D el enemigo: 0, no esta; 1, estalla; FFh, vuela
+C 0x9C57 un paso de la explosion
+L 0x9C5A otro_striker
+L 0x9C5F sale_un_striker Los tres a la vez, si no queda ninguno
+C 0x9C5F si ya no salen mas de este
+C 0x9C6A lo que falta para que salga otro de este grupo
+C 0x9C70 el segundo de la fila
+C 0x9C76 el tercero de la fila
+C 0x9C7C el registro R cambia con cada instruccion
+C 0x9C7F el numero al azar
+C 0x9C83 el numero al azar
+C 0x9C8C lo que falta para que salga otro de este grupo
+C 0x9C8F su linea
+C 0x9C93 linea del segundo
+C 0x9C97 linea del tercero
+C 0x9C9B el enemigo: 0, no esta; 1, estalla; FFh, vuela
+C 0x9C9F el segundo de la fila
+C 0x9CA3 el tercero de la fila
+C 0x9CA7 en que fase va
+C 0x9CAB fase del segundo
+C 0x9CAF fase del tercero
+C 0x9CB3 por que paso
+C 0x9CB7 lo que espera el segundo
+C 0x9CBB lo que espera el tercero
+C 0x9CBF el numero al azar
+L 0x9CC2 columna_al_azar_5
+C 0x9CC2 el registro R cambia con cada instruccion
+C 0x9CC4 el numero al azar
+C 0x9CC5 el numero al azar
+C 0x9CC6 ¿se sale por un lado?
+C 0x9CCA su columna
+C 0x9CCD columna del segundo
+C 0x9CD0 columna del tercero
+L 0x9CD6 vuela_un_striker
+C 0x9CD6 en que fase va
+C 0x9CDD por que paso
+C 0x9CE4 su linea
+C 0x9CE9 su linea
+C 0x9CEC ¿se sale por un lado?
+C 0x9CF4 en que fase va
+C 0x9CF8 por que paso
+C 0x9CFC la nave: columna
+C 0x9CFF ¿a que lado estas?
+C 0x9D04 hacia donde va, o lo que le queda de explosion
+L 0x9D0B a_la_derecha
+C 0x9D0B hacia donde va, o lo que le queda de explosion
+L 0x9D0F pinta_striker
+C 0x9D0F desde que sprite
+C 0x9D16 la tabla de los sprites
+C 0x9D18 su linea
+C 0x9D1F su columna
+C 0x9D25 su dibujo
+C 0x9D2C su dibujo
+C 0x9D30 desde que dibujo van los de este grupo
+C 0x9D3E suelta una bomba, si le toca
+L 0x9D44 espera_su_turno
+C 0x9D45 por que paso
+L 0x9D4B striker_fuera
+C 0x9D4B el enemigo: 0, no esta; 1, estalla; FFh, vuela
+C 0x9D4F desde que sprite
+C 0x9D56 la tabla de los sprites
+C 0x9D58 linea 192: fuera de la pantalla
+L 0x9D60 striker_tuerce
+C 0x9D60 su linea
+C 0x9D65 su linea
+C 0x9D68 ¿se sale por un lado?
+C 0x9D6C ¿por abajo?
+C 0x9D70 hacia donde va, o lo que le queda de explosion
+C 0x9D76 su columna
+C 0x9D7B su columna
+L 0x9D7E pinta_striker_2
+C 0x9D7E ¿se sale por un lado?
+C 0x9D83 desde que sprite
+C 0x9D8A la tabla de los sprites
+C 0x9D8C su linea
+C 0x9D98 su dibujo
+C 0x9D9F su dibujo
+C 0x9DA3 desde que dibujo van los de este grupo
+L 0x9DAD striker_a_la_izquierda
+C 0x9DAD su columna
+C 0x9DB2 su columna
+L 0x9DB8 filex Meteoros: no se pueden destruir
+C 0x9DB8 cuantos de este
+C 0x9DBC los seis meteoros
+L 0x9DC0 un_filex
+C 0x9DC0 el meteoro: si esta
+C 0x9DC8 su linea
+C 0x9DCB nueve puntos por vuelta
+C 0x9DCD su linea
+C 0x9DD4 ¿por abajo?
+L 0x9DD8 pinta_filex Dos sprites, uno rojo y otro de cualquier color
+C 0x9DE0 la tabla de los sprites
+C 0x9DE7 su columna
+C 0x9DEE su dibujo
+C 0x9DF5 su dibujo
+L 0x9E17 color_al_azar
+C 0x9E17 el registro R cambia con cada instruccion
+C 0x9E1A el numero al azar
+C 0x9E1E el numero al azar
+C 0x9E2A su dibujo
+C 0x9E2F su dibujo
+L 0x9E32 otro_filex
+L 0x9E37 filex_fuera
+C 0x9E3E la tabla de los sprites
+C 0x9E40 linea 192: fuera de la pantalla
+C 0x9E49 linea 192: fuera de la pantalla
+C 0x9E4E el meteoro: si esta
+L 0x9E55 sale_un_filex
+C 0x9E55 si ya no salen mas de este
+C 0x9E5B lo que falta para que salga otro de este grupo
+C 0x9E61 el numero al azar
+C 0x9E64 el registro R cambia con cada instruccion
+C 0x9E66 el numero al azar
+C 0x9E67 el numero al azar
+C 0x9E6F lo que falta para que salga otro de este grupo
+C 0x9E72 su linea
+C 0x9E76 el meteoro: si esta
+C 0x9E7A su dibujo
+L 0x9E7E columna_al_azar_6
+C 0x9E7E el registro R cambia con cada instruccion
+C 0x9E82 ¿se sale por un lado?
+C 0x9E86 su columna
+L 0x9E8C estalla
+C 0x9E8C hacia donde va, o lo que le queda de explosion
+C 0x9E90 hacia donde va, o lo que le queda de explosion
+C 0x9E98 si alguno esta estallando
+C 0x9E9B desde que sprite
+C 0x9EA2 la tabla de los sprites
+C 0x9EA4 su linea
+C 0x9EAB su columna
+C 0x9EBB rojo
+L 0x9EC1 ya_ha_estallado
+C 0x9EC1 desde que sprite
+C 0x9EC8 la tabla de los sprites
+C 0x9ECA linea 192: fuera de la pantalla
+C 0x9ECF el enemigo: 0, no esta; 1, estalla; FFh, vuela
+L 0x9ED4 frena
+C 0x9ED4 lo que se frena
+L 0x9ED8 vueltas_vacias
+C 0x9ED8 diez sumas que no sirven para nada mas que tardar
+L 0x9EE5 letrero HL, donde; IX, el texto, hasta un cero
+C 0x9EED por ocho
+C 0x9EF3 caracteres
+L 0x9EFA una_linea_de_letra
+C 0x9F02 un letrero
+L 0x9F05 escribe_los_puntos
+C 0x9F05 los puntos, de cien en cien
+C 0x9F0D de diez mil en diez mil
+C 0x9F10 una cifra
+C 0x9F16 una cifra
+C 0x9F1C una cifra
+C 0x9F22 una cifra
+L 0x9F29 una_cifra
+L 0x9F2A resta_una_vez
+L 0x9F32 pinta_la_cifra
+L 0x9F73 naves_de_repuesto
+C 0x9F76 32 bytes
+C 0x9F7D las naves de repuesto
+L 0x9F86 una_navecita
+C 0x9F86 dibujo nave de repuesto
+L 0x9F8C una_linea_de_nave
+L 0x9FA3 suelta_bomba_hacia D, hacia que lado
+C 0x9FA3 cuantas bombas hay
+C 0x9FA6 como mucho, seis a la vez
+C 0x9FA9 su linea
+C 0x9FAE muy arriba no
+C 0x9FB1 ni muy abajo
+C 0x9FB2 las ocho bombas
+L 0x9FB8 busca_bomba
+C 0x9FB8 el tiro: si esta
+L 0x9FC4 esta_bomba
+C 0x9FC4 el tiro: si esta
+C 0x9FC8 su columna
+C 0x9FCD su columna
+C 0x9FD0 su linea
+C 0x9FD7 su linea
+C 0x9FDA hacia que lado va
+C 0x9FDD cuantas bombas hay
+C 0x9FE1 cuantas bombas hay
+L 0x9FE5 suelta_bomba_si_toca
+C 0x9FE5 cuantas bombas hay
+C 0x9FEB su linea
+C 0x9FF1 solo desde la mitad de arriba
+C 0x9FF4 el registro R cambia con cada instruccion
+C 0x9FF7 el numero al azar
+C 0x9FFC el registro R cambia con cada instruccion
+C 0x9FFF el numero al azar
+C 0xA003 lo poco que disparan: cuanto mas bajo, mas
+C 0xA007 no toca
+C 0xA008 las ocho bombas
+L 0xA00E busca_bomba_2
+C 0xA00E el tiro: si esta
+L 0xA01A esta_bomba_2
+C 0xA01A el tiro: si esta
+C 0xA01E su columna
+C 0xA023 su columna
+C 0xA026 su linea
+C 0xA02D su linea
+C 0xA030 la nave: columna
+C 0xA033 su columna
+C 0xA038 el registro R cambia con cada instruccion
+C 0xA042 hacia que lado va
+L 0xA046 una_bomba_mas
+C 0xA046 cuantas bombas hay
+C 0xA04A cuantas bombas hay
+L 0xA04E muy_de_lado
+C 0xA04E hacia que lado va
+L 0xA055 recta
+C 0xA055 hacia que lado va
+L 0xA05C hacia_la_derecha_3
+C 0xA05C el registro R cambia con cada instruccion
+C 0xA066 hacia que lado va
+L 0xA06A una_bomba_mas_2
+C 0xA06A cuantas bombas hay
+C 0xA06E cuantas bombas hay
+L 0xA072 muy_de_lado_2
+C 0xA072 hacia que lado va
+L 0xA079 recta_2
+C 0xA079 hacia que lado va
+B 0xA080 ===== TE DAN =====
+L 0xA080 mira_si_te_dan
+C 0xA082 los enemigos: los cuatro del primer grupo
+L 0xA086 un_enemigo
+C 0xA086 el enemigo: 0, no esta; 1, estalla; FFh, vuela
+C 0xA08A FFh: vuela
+L 0xA08D otro_enemigo
+C 0xA093 los seis meteoros
+L 0xA097 un_meteoro
+C 0xA097 el meteoro: si esta
+L 0xA09E otro_meteoro
+L 0xA0A5 choca_con_enemigo
+C 0xA0A5 la nave: linea
+C 0xA0AB su linea
+C 0xA0B1 la nave: linea
+C 0xA0B7 su linea
+C 0xA0BD la nave: columna
+C 0xA0C0 su columna
+C 0xA0C8 la nave: columna
+C 0xA0D2 si te han dado
+L 0xA0D6 choca_con_meteoro
+C 0xA0D6 la nave: linea
+C 0xA0DC su linea
+C 0xA0E2 la nave: linea
+C 0xA0E8 su linea
+C 0xA0EE la nave: columna
+C 0xA0F1 su columna
+C 0xA0F9 la nave: columna
+C 0xA103 si te han dado
+L 0xA107 mira_las_bombas
+C 0xA107 las ocho bombas
+L 0xA10D una_bomba_te_da
+C 0xA10D el tiro: si esta
+L 0xA114 otra_bomba_te_da
+L 0xA119 choca_con_bomba
+C 0xA119 la nave: linea
+C 0xA11F su linea
+C 0xA125 la nave: linea
+C 0xA12B su linea
+C 0xA131 la nave: columna
+C 0xA135 su columna
+C 0xA149 si te han dado
+B 0xA14D ===== EL SONIDO =====
+L 0xA14D ruido_disparo
+C 0xA14D que ruido suena: 1, disparo; 2, explosion
+C 0xA152 suena una explosion
+C 0xA153 tono de la voz B, parte fina
+C 0xA161 volumen de la voz C
+C 0xA168 volumen de la voz B
+C 0xA171 que voces suenan, y cual lleva ruido
+C 0xA178 que ruido suena: 1, disparo; 2, explosion
+C 0xA17D lo que le queda al ruido
+L 0xA181 sigue_el_ruido
+C 0xA181 que ruido suena: 1, disparo; 2, explosion
+C 0xA18A ninguno
+C 0xA18B lo que le queda al ruido
+C 0xA18F tono de la voz B, parte gruesa
+C 0xA194 lo que le queda al ruido
+C 0xA198 tono de la voz C, parte fina
+C 0xA19D lo que le queda al ruido
+C 0xA1A1 lo que le queda al ruido
+C 0xA1A6 que ruido suena: 1, disparo; 2, explosion
+C 0xA1A9 volumen de la voz B
+C 0xA1B0 volumen de la voz C
+L 0xA1B8 sigue_la_explosion
+C 0xA1B8 lo que le queda al ruido
+C 0xA1BC por tres
+C 0xA1BF periodo del ruido
+C 0xA1C8 tono de la voz B, parte gruesa
+C 0xA1D8 lo que le queda al ruido
+L 0xA1DC ruido_explosion
+C 0xA1DE que voces suenan, y cual lleva ruido
+C 0xA1E3 volumen de la voz C
+C 0xA1EA volumen de la voz B
+C 0xA1F1 tono de la voz C, parte fina
+C 0xA1F8 tono de la voz B, parte fina
+C 0xA201 que ruido suena: 1, disparo; 2, explosion
+C 0xA206 lo que le queda al ruido
+L 0xA20A calla_ruidos
+C 0xA20A volumen de la voz C
+C 0xA211 volumen de la voz B
+C 0xA219 que ruido suena: 1, disparo; 2, explosion
+L 0xA21D coloca_estrellas
+C 0xA21D donde esta cada estrella
+C 0xA220 estrellas
+L 0xA229 copia_caracteres
+C 0xA22C caracteres
+C 0xA238 dibujos del titulo
+L 0xA242 a_cero
+C 0xA242 la rutina del primer grupo
+C 0xA245 la rutina del primer grupo
+C 0xA24B la rutina del primer grupo
+C 0xA251 lo deprisa que va la musica
+C 0xA254 cada cuantas interrupciones toca
+C 0xA259 lo que se frena
+C 0xA25E la forma de la envolvente
+C 0xA263 no lo lee nadie
+L 0xA267 color_del_titulo
+C 0xA267 el color de los caracteres del titulo
+C 0xA26A los caracteres 80h en adelante
+L 0xA274 copia_dibujos
+C 0xA274 en los dibujos de los sprites
+C 0xA277 dibujos sprizer
+L 0xA281 mueve_estrellas Son puntos sueltos en la pantalla: los borra y los pinta mas abajo
+C 0xA281 una vez si y otra no, para las estrellas
+C 0xA287 una vez si y otra no, para las estrellas
+C 0xA28A una vuelta si y otra no
+C 0xA28B veinte grandes
+C 0xA28D donde esta cada estrella
+L 0xA291 una_estrella_grande
+C 0xA2AF a la fila de abajo
+L 0xA2B8 pinta_la_grande
+C 0xA2D5 y catorce pequeñas
+L 0xA2D7 una_estrella_pequena
+L 0xA2F6 pinta_la_pequena
+L 0xA30B grande_arriba_otra_vez
+L 0xA310 pequena_arriba_otra_vez
+L 0xA31A calla_musica
+C 0xA31B un RET en el gancho
+C 0xA31D el gancho de la interrupcion
+L 0xA322 empieza_musica
+C 0xA326 el gancho de la interrupcion
+C 0xA32C a donde salta
+C 0xA331 elige la musica
+C 0xA335 si ya esta dentro
+C 0xA338 cuantas vueltas ha dado la musica
+L 0xA33C toca_una_nota
+C 0xA33C lo que le queda a la nota
+C 0xA340 lo que le queda a la nota
+C 0xA345 la de antes sigue
+C 0xA348 lo que le queda a la nota
+C 0xA34B por donde va
+L 0xA34E siguiente_byte
+C 0xA352 un cero: desde el principio
+C 0xA357 cuantas vueltas ha dado la musica
+C 0xA35A cuantas vueltas ha dado la musica
+L 0xA35C mira_el_byte
+C 0xA36A un registro del sonido
+C 0xA36E por donde va
+L 0xA373 nota
+C 0xA375 por donde va
+C 0xA378 una duracion
+C 0xA37C tonos
+C 0xA390 un silencio
+C 0xA394 un registro del sonido
+L 0xA399 con_su_volumen
+C 0xA399 el volumen
+C 0xA39F un registro del sonido
+L 0xA3A2 pone_el_tono
+C 0xA3A6 un registro del sonido
+C 0xA3AC un registro del sonido
+C 0xA3AF la forma de la envolvente
+C 0xA3B5 un registro del sonido
+L 0xA3B9 duracion
+C 0xA3BC lo que le queda a la nota
+L 0xA3C0 elige_musica
+C 0xA3C4 el volumen lo lleva la envolvente
+C 0xA3C6 un registro del sonido
+C 0xA3CC cualquier otra, la 1
+L 0xA3DE musica_uno
+C 0xA3DE musica 1
+C 0xA3E3 el volumen
+L 0xA3EB musica_dos
+C 0xA3EB musica 2
+C 0xA3F0 el volumen
+L 0xA3F8 musica_tres
+C 0xA3F8 musica 3
+C 0xA3FD el volumen
+L 0xA405 musica_cuatro
+C 0xA405 musica 4
+C 0xA40A el volumen
+L 0xA412 musica_cinco
+C 0xA412 musica 5
+C 0xA417 el volumen
+L 0xA41F desde_el_principio
+C 0xA41F cada cuantas interrupciones toca
+C 0xA422 donde vuelve a empezar la musica
+C 0xA425 por donde va
+C 0xA42A interrupciones que faltan
+C 0xA42D lo que le queda a la nota
+C 0xA430 lo que tarda en apagarse
+C 0xA436 un registro del sonido
+C 0xA439 la forma de la envolvente
+C 0xA43F un registro del sonido
+L 0xA444 interrupcion Cuelga de FD9A
+C 0xA445 interrupciones que faltan
+C 0xA44B interrupciones que faltan
+L 0xA451 toca
+C 0xA454 si ya esta dentro
+C 0xA459 ya estaba dentro
+C 0xA45C si ya esta dentro
+C 0xA45F una nota
+C 0xA462 cada cuantas interrupciones toca
+C 0xA465 interrupciones que faltan
+C 0xA46A si ya esta dentro
+L 0xA46D sale
+C 0xA471 el trabajo de la BIOS sigue sin interrupciones
+L 0xA473 al_chip

@@ -1,0 +1,72 @@
+# Lo que hace cada linea del programa en BASIC. tools/listado.py lo junta con los bytes del cartucho y lo mete en src/scopeon.asm.
+#   B linea  titulo de un bloque          R linea  nombre de una rutina (lo que se llama con GOSUB)
+#   C linea o desde-hasta  comentario     V variable  que guarda
+B 1 EL ARRANQUE
+C 1 El anagrama de ASCII, y el record, que empieza en 30000: 300 en FFA7
+B 100 LA PRESENTACION
+C 100 Sprites de 16 x 16, letras blancas y fondo negro
+C 110 Las siete rutinas en codigo maquina, y FNR, un color al azar. Copia los caracteres
+C 115 El espacio o un boton, a jugar, en cualquier momento
+C 120 "Presentado por ASCII Corporation", y las estrellas
+C 150 El titulo: esas letras japonesas son los caracteres que lo dibujan. Los CHR$(28) mueven el cursor
+C 170 "Version MSX"
+C 260 "Musica y mas: Hibiki Godai"
+C 270 "Programa: Takeshi Miyaji"
+C 280-281 El copyright
+C 290 Lo borra, carga los dibujos de los enemigos y prepara donde van a dar vueltas
+C 291 El record, con dos ceros mas
+C 292 Sprizer, con el titulo cambiando de color
+C 293 Snowper
+C 294 Bombet
+C 295 Lemik
+C 296 Wonzak
+C 297 Striker
+C 298 Filex, de dos colores a la vez
+C 299 Para la musica
+C 300-310 La demostracion: mil vueltas de una partida que no juega nadie. Los enemigos, sobre azul
+B 500 EL JUEGO
+R 500 a_jugar
+C 500 Calla
+C 600 La pantalla del juego
+C 610 El codigo maquina, hasta quedarse sin naves
+C 620 El record
+C 630 A la presentacion
+B 10000 LA MUSICA DE LA PRESENTACION
+R 10000 prepara_musica
+C 10000 Un caracter que es un punto azul, y cien estrellas al azar
+C 10010 El reloj pide un compas cada 96 interrupciones
+C 10020-10040 Tres bajos
+C 10050 El tempo y la envolvente
+C 10060 Listo
+C 10070 Primer compas
+C 10080 Segundo
+C 10090 Tercero, como el primero
+C 10100 Cuarto
+C 10110 Quinto
+C 10120 Sexto
+C 10130 Septimo
+C 10140 Octavo
+C 10150 Noveno
+C 10160 Decimo
+C 10170 No llega nadie
+R 10180 compas
+C 10180 El que toca, en rueda
+C 10190 Y lo pone
+V A para contar, y lo que devuelve USR
+V A% lo que devuelve USR
+V A1$ la melodia del primer compas
+V AA cuantas vueltas da cada enemigo
+V AD donde se deja el color del titulo
+V B para contar
+V B1$ la segunda voz del primer compas
+V C para contar
+V R es FNR: un color al azar para el titulo
+V M1$ un bajo
+V M2$ otro bajo
+V M3$ y otro
+V MN que compas
+V T$ el tempo y la envolvente
+V X la columna del enemigo
+V Y su linea
+V Z lo que devuelve USR
+V ER no es una variable: es el centro de INTERVAL, que el BASIC guarda como INT, ER y VAL
